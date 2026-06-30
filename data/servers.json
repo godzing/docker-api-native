@@ -1,0 +1,12 @@
+[
+  {
+    "id": "local",
+    "name": "Docker local",
+    "address": "local"
+  },
+  {
+    "id": "server-test",
+    "name": "Serveur test",
+    "address": "unix:///var/run/docker.sock"
+  }
+]

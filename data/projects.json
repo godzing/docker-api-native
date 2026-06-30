@@ -1,0 +1,134 @@
+[
+  {
+    "id": "site-nginx",
+    "name": "Projet Nginx",
+    "services": [
+      {
+        "name": "nginx",
+        "image": "nginx:latest",
+        "port": "8081:80",
+        "env": null,
+        "volumes": null,
+        "replicas": 0,
+        "labels": null,
+        "networks": null,
+        "secrets": null
+      }
+    ]
+  },
+  {
+    "id": "test-env",
+    "name": "Projet avec variables environnement",
+    "services": [
+      {
+        "name": "nginx-env",
+        "image": "nginx:latest",
+        "port": "8082:80",
+        "env": [
+          "TEST_MESSAGE=Bonjour depuis Docker",
+          "APP_ENV=dev"
+        ],
+        "volumes": null,
+        "replicas": 0,
+        "labels": null,
+        "networks": null,
+        "secrets": null
+      }
+    ]
+  },
+  {
+    "id": "test-volume",
+    "name": "Projet avec volume",
+    "services": [
+      {
+        "name": "nginx-volume",
+        "image": "nginx:latest",
+        "port": "8083:80",
+        "env": null,
+        "volumes": [
+          "C:/Users/cmoue/Downloads/docker-api/html:/usr/share/nginx/html"
+        ],
+        "replicas": 0,
+        "labels": null,
+        "networks": null,
+        "secrets": null
+      }
+    ]
+  },
+  {
+    "id": "scale-test",
+    "name": "Projet Scaling",
+    "services": [
+      {
+        "name": "nginx",
+        "image": "nginx:latest",
+        "port": "",
+        "env": null,
+        "volumes": null,
+        "replicas": 3,
+        "labels": null,
+        "networks": null,
+        "secrets": null
+      }
+    ]
+  },
+  {
+    "id": "label-test",
+    "name": "Projet Labels",
+    "services": [
+      {
+        "name": "nginx",
+        "image": "nginx:latest",
+        "port": "",
+        "env": null,
+        "volumes": null,
+        "replicas": 1,
+        "labels": {
+          "environment": "dev",
+          "project": "label-test"
+        },
+        "networks": null,
+        "secrets": null
+      }
+    ]
+  },
+  {
+    "id": "network-test",
+    "name": "Projet R�seau",
+    "services": [
+      {
+        "name": "nginx",
+        "image": "nginx:latest",
+        "port": "",
+        "env": null,
+        "volumes": null,
+        "replicas": 1,
+        "labels": null,
+        "networks": [
+          "network-test-net"
+        ],
+        "secrets": null
+      }
+    ]
+  },
+  {
+    "id": "secret-test",
+    "name": "Projet Secrets",
+    "services": [
+      {
+        "name": "nginx",
+        "image": "nginx:latest",
+        "port": "",
+        "env": null,
+        "volumes": null,
+        "replicas": 1,
+        "labels": null,
+        "networks": null,
+        "secrets": {
+          "API_KEY": "abc123",
+          "DB_PASSWORD": "supersecret"
+        }
+      }
+    ]
+  }
+]

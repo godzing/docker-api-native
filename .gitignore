@@ -1,0 +1,4 @@
+*.exe
+go-build/
+tmp/
+.DS_Store
